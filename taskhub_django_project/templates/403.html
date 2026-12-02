@@ -1,0 +1,12 @@
+{% extends "tasks/base.html" %}
+{% load static %}
+{% block title %}Access denied | TaskHub{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/denied.css' %}">{% endblock %}
+{% block content %}
+<section class="denied-card">
+    <p class="eyebrow">403 · ACCESS DENIED</p>
+    <h1>You can't access this task.</h1>
+    <p class="intro">You can only view or manage your own tasks unless you have the required Moderator permission.</p>
+    <a class="return-button" href="{% url 'dashboard' %}">Return to my tasks</a>
+</section>
+{% endblock %}

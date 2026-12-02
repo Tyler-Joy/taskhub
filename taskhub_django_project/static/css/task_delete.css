@@ -1,0 +1,13 @@
+ .delete-page { display: grid; place-items: center; min-height: 55vh; }
+.delete-card { width: min(100%, 480px); padding: 42px; border: 1px solid #f0e4e3; border-radius: 20px; background: white; box-shadow: 0 18px 55px #6c282010; text-align: center; }
+.warning-icon { display: grid; place-items: center; width: 58px; height: 58px; margin: 0 auto 20px; border-radius: 18px; color: #a83d43; background: #fff0f1; font-size: 28px; font-weight: 900; }
+.delete-card .eyebrow { color: #b24c52; }
+.delete-card h1 { margin: 0; font-size: 28px; }
+.delete-copy { margin: 13px 0 25px; color: #828c9b; font-size: 13px; line-height: 1.7; }
+.delete-copy strong { color: #4c5869; }
+.delete-card form { display: flex; justify-content: center; gap: 10px; }
+.delete-card .cancel-button, .confirm-delete { padding: 12px 16px; border: 0; border-radius: 9px; font-size: 12px; font-weight: 750; text-decoration: none; cursor: pointer; }
+.delete-card .cancel-button { color: #596678; background: #eef1f5; }
+.confirm-delete { color: white; background: #b83e47; }
+.confirm-delete:hover { background: #96313a; }
+@media (max-width: 480px) { .delete-card { padding: 32px 22px; } }

@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TaskHub{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    {% if request.user.is_authenticated %}
+    <nav class="navbar">
+        <a class="brand" href="{% url 'dashboard' %}"><span class="brand-icon">✓</span> TaskHub</a>
+        <div class="nav-links">
+            <a href="{% url 'dashboard' %}">My Tasks</a>
+            <a href="{% url 'task_create' %}">New Task</a>
+            {% if perms.tasks.view_all_tasks %}
+                <span class="role-label">Moderator</span>
+            {% endif %}
+        </div>
+        <div class="nav-user">
+            <span>{{ request.user.first_name|default:request.user.username }}</span>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button class="nav-logout" type="submit">Log out</button>
+            </form>
+        </div>
+    </nav>
+    {% else %}
+    <header class="public-header">
+        <a class="brand" href="{% url 'login' %}"><span class="brand-icon">✓</span> TaskHub</a>
+        <div class="public-links">
+            <a href="{% url 'login' %}">Log in</a>
+            <a class="public-signup" href="{% url 'register' %}">Sign up</a>
+        </div>
+    </header>
+    {% endif %}
+
+    <main class="page-shell">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">TaskHub · Stay organized, one task at a time.</footer>
+</body>
+</html>

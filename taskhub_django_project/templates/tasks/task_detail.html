@@ -1,0 +1,28 @@
+{% extends "tasks/base.html" %}
+{% load static %}
+{% block title %}{{ task.title }} | TaskHub{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/task_detail.css' %}">{% endblock %}
+{% block content %}
+<section class="detail-page">
+    <a class="back-link" href="{% url 'dashboard' %}">← Back to tasks</a>
+    <article class="detail-card">
+        <div class="detail-top">
+            <span class="status status-{{ task.status|lower }}">{{ task.get_status_display }}</span>
+            <span class="detail-date">Created {{ task.created_at|date:"M j, Y" }}</span>
+        </div>
+        <h1>{{ task.title }}</h1>
+        <p class="owner-line">Created by <strong>{{ task.owner.get_full_name|default:task.owner.username }}</strong></p>
+        <div class="detail-description">{{ task.description|default:"No description was added."|linebreaks }}</div>
+        <div class="detail-meta">
+            <div><span>Due date</span><strong>{% if task.due_date %}{{ task.due_date|date:"F j, Y" }}{% else %}Not set{% endif %}</strong></div>
+            <div><span>Last updated</span><strong>{{ task.updated_at|date:"M j, Y · g:i a" }}</strong></div>
+        </div>
+        {% if can_edit or can_delete %}
+        <div class="detail-actions">
+            {% if can_edit %}<a class="edit-button" href="{% url 'task_update' task.pk %}">Edit task</a>{% endif %}
+            {% if can_delete %}<a class="delete-button" href="{% url 'task_delete' task.pk %}">Delete task</a>{% endif %}
+        </div>
+        {% endif %}
+    </article>
+</section>
+{% endblock %}

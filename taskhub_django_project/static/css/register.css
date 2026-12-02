@@ -1,0 +1,16 @@
+ .register-card { width: min(100%, 510px); margin: 0 auto; padding: 38px 42px; border: 1px solid #e7eee9; border-radius: 20px; background: white; box-shadow: 0 18px 55px #1c493214; }
+.register-card h1 { margin: 0; font-size: 30px; letter-spacing: -1px; }
+.register-card .intro { margin: 8px 0 24px; }
+.register-card .auth-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+.register-card .field { display: grid; gap: 6px; min-width: 0; }
+.register-card .field:nth-child(n+3) { grid-column: 1 / -1; }
+.register-card .field label { font-size: 12px; font-weight: 750; }
+.register-card input { width: 100%; min-width: 0; padding: 12px; border: 1px solid #dbe5df; border-radius: 9px; font: inherit; font-size: 13px; }
+.register-card input:focus { outline: none; border-color: #3d9b7c; box-shadow: 0 0 0 3px #3d9b7c18; }
+.register-card .help-text { color: #87948c; font-size: 10px; line-height: 1.4; }
+.register-card .help-text ul { padding-left: 16px; margin: 4px 0; }
+.field-error { margin: 0; color: #b33440; font-size: 11px; }
+.register-card .primary-button { grid-column: 1 / -1; margin-top: 6px; }
+.register-card .auth-switch { margin: 21px 0 0; text-align: center; font-size: 12px; color: #8791a0; }
+.register-card .auth-switch a { color: #236e5c; font-weight: 750; text-decoration: none; }
+@media (max-width: 520px) { .register-card { padding: 30px 22px; } .register-card .auth-form { grid-template-columns: 1fr; } .register-card .field:nth-child(n) { grid-column: 1; } }

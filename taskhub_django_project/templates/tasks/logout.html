@@ -1,0 +1,13 @@
+{% extends "tasks/base.html" %}
+{% load static %}
+{% block title %}Logged out | TaskHub{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/logout.css' %}">{% endblock %}
+{% block content %}
+<section class="logout-card">
+    <div class="logout-symbol">✓</div>
+    <p class="eyebrow">SESSION ENDED</p>
+    <h1>You are logged out</h1>
+    <p class="intro">You have been safely signed out of TaskHub. Come back whenever you're ready.</p>
+    <a class="login-again" href="{% url 'login' %}">Log in again</a>
+</section>
+{% endblock %}

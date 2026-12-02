@@ -1,0 +1,29 @@
+{% extends "tasks/base.html" %}
+{% load static %}
+{% block title %}{{ page_title }} | TaskHub{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/task_form.css' %}">{% endblock %}
+{% block content %}
+<section class="form-page">
+    <a class="back-link" href="{% if task %}{% url 'task_detail' task.pk %}{% else %}{% url 'dashboard' %}{% endif %}">← Back</a>
+    <div class="form-card">
+        <p class="eyebrow">TASK DETAILS</p>
+        <h1>{{ page_title }}</h1>
+        <p class="intro">Add the details below to keep your work organized.</p>
+        <form method="post" class="task-form">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="field">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+                </div>
+            {% endfor %}
+            {% for error in form.non_field_errors %}<div class="form-alert">{{ error }}</div>{% endfor %}
+            <div class="form-actions">
+                <a class="cancel-button" href="{% if task %}{% url 'task_detail' task.pk %}{% else %}{% url 'dashboard' %}{% endif %}">Cancel</a>
+                <button class="save-button" type="submit">{% if task %}Save changes{% else %}Create task{% endif %}</button>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,19 @@
+ .detail-page { max-width: 800px; margin: 0 auto; }
+.back-link { display: inline-block; margin-bottom: 18px; color: #6e7c8f; text-decoration: none; font-size: 12px; font-weight: 700; }
+.back-link:hover { color: #236e5c; }
+.detail-card { padding: 38px; border: 1px solid #e6ebf0; border-radius: 18px; background: white; box-shadow: 0 15px 45px #1c31500c; }
+.detail-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.detail-date { color: #96a0ad; font-size: 10px; }
+.detail-card h1 { margin: 22px 0 7px; font-size: clamp(28px, 5vw, 42px); letter-spacing: -1.3px; }
+.owner-line { margin: 0; color: #8792a1; font-size: 12px; }
+.owner-line strong { color: #596678; }
+.detail-description { margin: 28px 0; color: #556274; font-size: 14px; line-height: 1.8; }
+.detail-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 20px 0; border-top: 1px solid #edf0f4; border-bottom: 1px solid #edf0f4; }
+.detail-meta div { display: grid; gap: 7px; }
+.detail-meta span { color: #98a1ae; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; font-weight: 800; }
+.detail-meta strong { color: #455164; font-size: 12px; }
+.detail-actions { display: flex; gap: 10px; margin-top: 22px; }
+.edit-button, .delete-button { padding: 11px 16px; border-radius: 8px; font-size: 12px; font-weight: 750; text-decoration: none; }
+.edit-button { color: white; background: #236e5c; }
+.delete-button { color: #ac3841; background: #fff0f1; }
+@media (max-width: 500px) { .detail-card { padding: 25px 20px; } .detail-meta { grid-template-columns: 1fr; } }

@@ -1,0 +1,31 @@
+{% extends "tasks/base.html" %}
+{% load static %}
+{% block title %}Log in | TaskHub{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/login.css' %}">{% endblock %}
+{% block content %}
+<section class="auth-card login-card">
+    <div class="auth-symbol">↗</div>
+    <p class="eyebrow">WELCOME BACK</p>
+    <h1>Log in to TaskHub</h1>
+    <p class="intro">Pick up where you left off.</p>
+
+    {% if form.errors %}
+        <div class="form-alert">Your username or password was incorrect. Please try again.</div>
+    {% endif %}
+
+    <form method="post" class="auth-form">
+        {% csrf_token %}
+        <div class="field">
+            <label for="{{ form.username.id_for_label }}">Username</label>
+            {{ form.username }}
+        </div>
+        <div class="field">
+            <label for="{{ form.password.id_for_label }}">Password</label>
+            {{ form.password }}
+        </div>
+        <input type="hidden" name="next" value="{{ next }}">
+        <button class="primary-button" type="submit">Log in</button>
+    </form>
+    <p class="auth-switch">New to TaskHub? <a href="{% url 'register' %}">Create an account</a></p>
+</section>
+{% endblock %}

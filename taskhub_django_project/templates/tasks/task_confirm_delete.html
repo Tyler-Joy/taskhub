@@ -1,0 +1,19 @@
+{% extends "tasks/base.html" %}
+{% load static %}
+{% block title %}Delete task | TaskHub{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/task_delete.css' %}">{% endblock %}
+{% block content %}
+<section class="delete-page">
+    <div class="delete-card">
+        <div class="warning-icon">!</div>
+        <p class="eyebrow">PLEASE CONFIRM</p>
+        <h1>Delete this task?</h1>
+        <p class="delete-copy">You are about to permanently delete <strong>{{ task.title }}</strong>. This action cannot be undone.</p>
+        <form method="post">
+            {% csrf_token %}
+            <a class="cancel-button" href="{% url 'task_detail' task.pk %}">Keep task</a>
+            <button class="confirm-delete" type="submit">Yes, delete</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

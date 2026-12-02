@@ -1,0 +1,26 @@
+{% extends "tasks/base.html" %}
+{% load static %}
+{% block title %}Sign up | TaskHub{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/register.css' %}">{% endblock %}
+{% block content %}
+<section class="auth-card register-card">
+    <p class="eyebrow">GET ORGANIZED</p>
+    <h1>Create your account</h1>
+    <p class="intro">Sign up to start keeping track of your tasks.</p>
+
+    <form method="post" class="auth-form">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="field">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}<div class="help-text">{{ field.help_text|safe }}</div>{% endif %}
+                {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+            </div>
+        {% endfor %}
+        {% for error in form.non_field_errors %}<div class="form-alert">{{ error }}</div>{% endfor %}
+        <button class="primary-button" type="submit">Create account</button>
+    </form>
+    <p class="auth-switch">Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+</section>
+{% endblock %}

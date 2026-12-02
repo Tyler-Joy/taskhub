@@ -1,0 +1,47 @@
+{% extends "tasks/base.html" %}
+{% load static %}
+{% block title %}Dashboard | TaskHub{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">{% endblock %}
+{% block content %}
+<section class="dashboard-heading">
+    <div>
+        <p class="eyebrow">YOUR WORKSPACE{% if is_moderator %} · MODERATOR VIEW{% endif %}</p>
+        <h1>{% if is_moderator %}All tasks{% else %}My tasks{% endif %}</h1>
+        <p class="intro">{% if is_moderator %}Review and manage tasks across the community.{% else %}A clear view of everything you need to get done.{% endif %}</p>
+    </div>
+    <a class="create-button" href="{% url 'task_create' %}"><span>＋</span> New task</a>
+</section>
+
+<section class="task-section">
+    <div class="section-heading">
+        <h2>{% if is_moderator %}Recent tasks{% else %}Your task list{% endif %}</h2>
+        <span class="task-count">{{ tasks|length }} task{{ tasks|length|pluralize }}</span>
+    </div>
+
+    {% if tasks %}
+    <div class="task-grid">
+        {% for task in tasks %}
+        <article class="task-card">
+            <div class="task-card-top">
+                <span class="status status-{{ task.status|lower }}">{{ task.get_status_display }}</span>
+                {% if is_moderator %}<span class="owner-label">by {{ task.owner.username }}</span>{% endif %}
+            </div>
+            <h3><a href="{% url 'task_detail' task.pk %}">{{ task.title }}</a></h3>
+            <p class="task-description">{{ task.description|default:"No description added."|truncatechars:115 }}</p>
+            <div class="task-card-bottom">
+                <span>{% if task.due_date %}Due {{ task.due_date|date:"M j, Y" }}{% else %}No due date{% endif %}</span>
+                <a href="{% url 'task_detail' task.pk %}">View details →</a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-icon">✓</div>
+        <h3>No tasks yet</h3>
+        <p>Create your first task and it will show up here.</p>
+        <a class="create-button" href="{% url 'task_create' %}">Create your first task</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}
